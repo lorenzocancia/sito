@@ -230,8 +230,18 @@
   .condividi.ok .ico-ok { display: block; }
   .condividi:hover, .condividi:active { background: var(--bianco); color: var(--grafite); }
 
-  /* 3 · Ambiti di attività: riquadri Carta Archivio */
-  .ambiti { padding-top: 48px; padding-bottom: 44px; }
+  /* 3 · Presentazione: testo di lettura, senza titolo */
+  .intro { padding-top: 44px; }
+  .intro p {
+    margin: 0;
+    font-size: 18.5px;
+    line-height: 1.55;
+    color: var(--nero);
+    text-wrap: pretty;
+  }
+
+  /* 4 · Ambiti di attività: riquadri Carta Archivio */
+  .ambiti { padding-top: 32px; padding-bottom: 44px; }
   .visually-hidden {
     position: absolute !important;
     width: 1px; height: 1px;
@@ -242,12 +252,36 @@
     white-space: nowrap;
   }
   .ambiti ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .ambiti li {
-    background: var(--archivio);
-    padding: 18px 20px 20px;
+  .ambiti ul { align-items: start; }
+  .ambiti li { background: var(--archivio); }
+  .ambiti summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
+  .ambiti summary::-webkit-details-marker { display: none; }
+  .ambiti summary:focus-visible { outline-offset: -2px; }
+  /* Segno + / − in Grafite, tracciato sottile come il logo */
+  .segno { position: relative; flex: none; width: 14px; height: 14px; }
+  .segno::before, .segno::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 50%;
+    width: 14px; height: 1.5px;
+    margin-top: -.75px;
+    background: var(--grafite);
+    transition: transform .2s ease;
+  }
+  .segno::after { transform: rotate(90deg); }
+  .ambiti details[open] .segno::after { transform: rotate(0deg); }
+  .ambiti details p { padding: 0 20px 20px; margin-top: -6px; }
   .ambiti h3 {
-    margin: 0 0 7px;
+    margin: 0;
     font-family: var(--f-id);
     font-weight: 700;
     font-size: 12.5px;
@@ -274,8 +308,9 @@
     line-height: 1.6;
     color: var(--nero);
   }
-  .foot p { margin: 0; }
+  .foot p { margin: 0; white-space: nowrap; }
   .foot .wrap > div + div { margin-top: 10px; }
+  .foot strong { font-weight: 700; }
   .foot a { text-decoration: none; }
   .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -291,9 +326,12 @@
     .nome { font-size: 22px; }
     .recapiti .dato { font-size: 19px; }
     .azioni { margin-top: 18px; }
-    .ambiti { padding-top: 72px; padding-bottom: 72px; }
+    .intro { padding-top: 72px; }
+    .intro p { font-size: 20px; max-width: 40em; }
+      .ambiti { padding-top: 44px; padding-bottom: 72px; }
     .ambiti ul { grid-template-columns: 1fr 1fr; gap: 16px; }
-    .ambiti li { padding: 24px 26px 26px; }
+    .ambiti summary { padding: 22px 26px; }
+    .ambiti details p { padding: 0 26px 24px; }
     .foot .wrap { display: flex; justify-content: space-between; gap: 48px; }
     .foot .wrap > div + div { margin-top: 0; text-align: right; }
   }
@@ -333,24 +371,36 @@
       </div>
     </section>
 
+    <section class="intro" aria-label="Presentazione">
+      <p>Ogni immobile ha due storie: una scritta da chi l’ha progettato, l’altra da chi l’ha costruito e vissuto. Non sempre coincidono, e fare chiarezza sul passato di un immobile è il primo passo per valorizzarlo, per chi lo vive oggi e per chi lo vivrà domani.</p>
+    </section>
+
     <section class="ambiti" aria-labelledby="t-ambiti">
       <h2 class="visually-hidden" id="t-ambiti">Ambiti di attività</h2>
       <ul>
         <li>
-          <h3>Conformità e due diligence</h3>
-          <p>Audit tecnico-documentale e verifica della conformità urbanistica e catastale dell’immobile, a supporto di compravendite, acquisizioni e operazioni immobiliari.</p>
+          <details>
+            <summary><h3>Conformità e due diligence</h3><span class="segno" aria-hidden="true"></span></summary>
+            <p>Audit tecnico-documentale e verifica della conformità urbanistica e catastale dell’immobile, a supporto di compravendite, acquisizioni e operazioni immobiliari.</p>
+          </details>
         </li>
         <li>
-          <h3>Catasto</h3>
-          <p>Ricostruzione storico-catastale dell’immobile, aggiornamento e allineamento della documentazione agli atti.</p>
+          <details>
+            <summary><h3>Catasto</h3><span class="segno" aria-hidden="true"></span></summary>
+            <p>Ricostruzione storico-catastale dell’immobile, aggiornamento e allineamento della documentazione agli atti.</p>
+          </details>
         </li>
         <li>
-          <h3>Regolarizzazioni e condono</h3>
-          <p>Regolarizzazione delle difformità urbanistico-edilizie e assistenza nelle pratiche di sanatoria e condono, fino alla conclusione del procedimento.</p>
+          <details>
+            <summary><h3>Sanatorie e condono</h3><span class="segno" aria-hidden="true"></span></summary>
+            <p>Regolarizzazione delle difformità urbanistico-edilizie e assistenza nelle pratiche di sanatoria e condono, fino alla conclusione del procedimento.</p>
+          </details>
         </li>
         <li>
-          <h3>Trasformazione e valorizzazione</h3>
-          <p>Valutazione di fattibilità e assistenza tecnica per interventi di ristrutturazione, trasformazione e valorizzazione dell’immobile, dalla progettazione alla direzione dei lavori.</p>
+          <details>
+            <summary><h3>Trasformazione e valorizzazione</h3><span class="segno" aria-hidden="true"></span></summary>
+            <p>Valutazione di fattibilità e assistenza tecnica per interventi di ristrutturazione, trasformazione e valorizzazione dell’immobile, dalla progettazione alla direzione dei lavori.</p>
+          </details>
         </li>
       </ul>
     </section>
@@ -360,12 +410,11 @@
 <footer class="foot">
   <div class="wrap">
     <div>
-      <p>Geom. Lorenzo Cancia</p>
-      <p>Iscritto al Collegio Provinciale Geometri e Geometri Laureati di Roma n.&nbsp;11909</p>
+      <p><strong>Geom. Lorenzo Cancia</strong></p>
+      <p>Iscritto al Collegio dei Geometri di Roma n.&nbsp;11909</p>
     </div>
     <div>
-      <p>P. IVA: 16821461007</p>
-      <p>PEC: <a href="mailto:lorenzo.cancia@geopec.it">lorenzo.cancia@geopec.it</a></p>
+      <p><strong>P. IVA</strong> 16821461007 | <strong>PEC</strong> <a href="mailto:lorenzo.cancia@geopec.it">lorenzo.cancia@geopec.it</a></p>
     </div>
   </div>
 </footer>
